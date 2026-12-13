@@ -1,0 +1,8 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", ":pinDigestsDisabled"],
+  "dockerfile": { "fileMatch": ["^images/.+/Dockerfile$"] },
+  "packageRules": [
+    { "matchManagers": ["dockerfile"], "pinDigests": true, "commitMessagePrefix": "chore(deps):" }
+  ]
+}
