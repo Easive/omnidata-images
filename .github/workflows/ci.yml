@@ -76,6 +76,7 @@ jobs:
         with:
           image-ref: ${{ steps.tag.outputs.image }}
           severity: CRITICAL,HIGH
+          trivyignores: ${{ hashFiles(format('images/{0}/.trivyignore', matrix.component)) != '' && format('images/{0}/.trivyignore', matrix.component) || '' }}
           ignore-unfixed: true
           exit-code: "1"
       - name: SBOM
