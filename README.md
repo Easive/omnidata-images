@@ -23,9 +23,16 @@ Cada publicação passa por scan de vulnerabilidades (Trivy, falha em HIGH/CRITI
 
 | Componente | Origem oficial |
 |---|---|
-| `otel-collector` | `ghcr.io/open-telemetry/opentelemetry-collector-releases/opentelemetry-collector-contrib` |
+| `otel-collector` | ghcr.io/open-telemetry/opentelemetry-collector-releases/opentelemetry-collector-contrib |
+| `valkey` | docker.io/valkey/valkey |
+| `postgresql`, `cloudnative-pg` | ghcr.io/cloudnative-pg |
+| `keda`, `keda-metrics-apiserver`, `keda-admission-webhooks` | ghcr.io/kedacore |
+| `openbao` | docker.io/openbao/openbao |
+| `kafka` | docker.io/apache/kafka |
+| `apisix`, `apisix-dashboard` | docker.io/apache |
+| `prometheus` | docker.io/prom/prometheus |
 
-Faltam (issue #142): Kafka, Strimzi, Valkey, PostgreSQL, CloudNativePG, APISIX e dashboard, KEDA, Argo CD, OpenBao e Prometheus.
+Pendentes (#142): Strimzi (publicado só em quay.io, host fora da rede liberada) e Argo CD (idem), além do Prometheus Operator, se for usado.
 
 ## Guarda de registry nos outros repositórios
 
