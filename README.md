@@ -27,12 +27,11 @@ Cada publicação passa por scan de vulnerabilidades (Trivy, falha em HIGH/CRITI
 | `valkey` | docker.io/valkey/valkey |
 | `cloudnative-pg` | ghcr.io/cloudnative-pg |
 | `keda`, `keda-metrics-apiserver`, `keda-admission-webhooks` | ghcr.io/kedacore |
-| `openbao` | docker.io/openbao/openbao |
 | `kafka` | docker.io/apache/kafka |
 | `apisix` | docker.io/apache |
 | `prometheus` | docker.io/prom/prometheus |
 
-Pendentes (#142): Strimzi e Argo CD (publicados só em quay.io, fora da rede liberada), PostgreSQL do CloudNativePG (a imagem upstream tem 2 CVEs críticas; precisa de camada de correção com o usuário certo) e APISIX Dashboard (3.0.1 é de 2023, com CVEs sem correção no upstream).
+Pendentes (#142): OpenBao (2.7.3 tem uma CVE HIGH no go-jose dentro do binário, sem versão upstream corrigida),  Strimzi e Argo CD (publicados só em quay.io, fora da rede liberada), PostgreSQL do CloudNativePG (a imagem upstream tem 2 CVEs críticas; precisa de camada de correção com o usuário certo) e APISIX Dashboard (3.0.1 é de 2023, com CVEs sem correção no upstream).
 
 ## Guarda de registry nos outros repositórios
 
