@@ -32,9 +32,8 @@ Cada publicação passa por scan de vulnerabilidades (Trivy, falha em HIGH/CRITI
 | `kafka` | docker.io/apache/kafka (exceção de CVE temporária) |
 | `openbao` | docker.io/openbao/openbao (exceção de CVE temporária) |
 | `strimzi-operator`, `strimzi-kafka` | quay.io/strimzi |
-| `argocd` | quay.io/argoproj/argocd |
 
-Pendentes (#142): PostgreSQL do CloudNativePG (a imagem upstream tem 2 CVEs críticas; precisa de camada de correção com o usuário certo) e APISIX Dashboard (3.0.1 é de 2023, com CVEs sem correção no upstream).
+Pendentes (#142): Argo CD v3.6.6 (5 CVEs HIGH em módulos Go dentro do binário, sem versão upstream corrigida; aguarda decisão sobre exceção), PostgreSQL do CloudNativePG (a imagem upstream tem 2 CVEs críticas; precisa de camada de correção com o usuário certo) e APISIX Dashboard (3.0.1 é de 2023, com CVEs sem correção no upstream).
 
 ## Guarda de registry nos outros repositórios
 
