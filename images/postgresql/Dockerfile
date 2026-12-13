@@ -1,6 +1,6 @@
 # Official CloudNativePG PostgreSQL operand image, pinned by digest and republished
 # as ghcr.io/easive/postgresql. Bump tag and digest together.
-FROM ghcr.io/cloudnative-pg/postgresql:18.6@sha256:899d3ed526b659d77935dde0e6bf2d69dbbf17d3d8c6486ca8cfd04bd3c18533
+FROM ghcr.io/cloudnative-pg/postgresql:18.7-standard-trixie@sha256:1c9eaa2c2ac01df8deb789cd992f50d5814fa5b47e97e9ee83849638bd62c93f
 
 # Pick up security fixes published after the upstream image was built.
 USER root
