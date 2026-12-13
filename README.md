@@ -66,4 +66,4 @@ O scan do CI falha em CVEs HIGH/CRITICAL que já têm correção. Quando a image
 
 ## Exceções temporárias de CVE
 
-Ficam em `images/<componente>/.trivyignore`, uma linha por CVE no formato `CVE-XXXX-YYYY exp:AAAA-MM-DD`. A exceção vence sozinha na data e o build volta a falhar. Hoje: Kafka, OpenBao, Strimzi Kafka e Argo CD, aceitas por Renan em 2026-12-13 até 2027-01-12, à espera de versão upstream corrigida.
+Ficam em `images/<componente>/.trivyignore` (CVEs) ou `.trivyignore.yaml` (falso positivo de secret, como a chave "snakeoil" pública do Debian no PostgreSQL), uma linha por CVE no formato `CVE-XXXX-YYYY exp:AAAA-MM-DD`. A exceção vence sozinha na data e o build volta a falhar. Hoje: Kafka, OpenBao, Strimzi Kafka e Argo CD, aceitas por Renan em 2026-12-13 até 2027-01-12, à espera de versão upstream corrigida.

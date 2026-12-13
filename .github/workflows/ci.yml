@@ -64,6 +64,11 @@ jobs:
             *) tag="dev-${GITHUB_SHA::7}" ;;
           esac
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          ignore=""
+          for f in .trivyignore .trivyignore.yaml; do
+            [ -f "images/${{ matrix.component }}/$f" ] && ignore="images/${{ matrix.component }}/$f"
+          done
+          echo "ignore=$ignore" >> "$GITHUB_OUTPUT"
           echo "image=$REGISTRY/${{ matrix.component }}:$tag" >> "$GITHUB_OUTPUT"
       - name: Build
         uses: docker/build-push-action@v6
@@ -76,7 +81,7 @@ jobs:
         with:
           image-ref: ${{ steps.tag.outputs.image }}
           severity: CRITICAL,HIGH
-          trivyignores: ${{ hashFiles(format('images/{0}/.trivyignore', matrix.component)) != '' && format('images/{0}/.trivyignore', matrix.component) || '' }}
+          trivyignores: ${{ steps.tag.outputs.ignore }}
           ignore-unfixed: true
           exit-code: "1"
       - name: SBOM
