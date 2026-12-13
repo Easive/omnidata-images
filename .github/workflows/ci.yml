@@ -1,0 +1,109 @@
+# Pipeline: feature/* -> develop (dev-<sha>) -> release (<version>-rc) -> main (<version>)
+name: ci
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [develop, release, main]
+  push:
+    branches: [develop, release, main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  REGISTRY: ghcr.io/easive
+
+jobs:
+  validar:
+    name: validar
+    runs-on: ubuntu-latest
+    outputs:
+      components: ${{ steps.list.outputs.components }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Registry guard tests
+        run: tests/check_registry_test.sh
+      - name: Base images pinned by digest from official sources
+        run: scripts/check-registry.sh --builder images
+      - uses: hadolint/hadolint-action@v3.1.0
+        with:
+          recursive: true
+          dockerfile: "images/*/Dockerfile"
+      - id: list
+        run: echo "components=$(ls images | jq -R . | jq -sc .)" >> "$GITHUB_OUTPUT"
+
+  imagem:
+    name: imagem (${{ matrix.component }})
+    needs: [validar]
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        component: ${{ fromJSON(needs.validar.outputs.components) }}
+    permissions:
+      contents: read
+      packages: write
+      id-token: write # keyless cosign signature
+    env:
+      PUBLISH: ${{ github.event_name == 'push' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - name: Compute tag
+        id: tag
+        run: |
+          version=$(cat "images/${{ matrix.component }}/VERSION")
+          case "${GITHUB_REF_NAME}" in
+            main) tag="$version" ;;
+            release) tag="$version-rc" ;;
+            *) tag="dev-${GITHUB_SHA::7}" ;;
+          esac
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "image=$REGISTRY/${{ matrix.component }}:$tag" >> "$GITHUB_OUTPUT"
+      - name: Build
+        uses: docker/build-push-action@v6
+        with:
+          context: images/${{ matrix.component }}
+          load: true
+          tags: ${{ steps.tag.outputs.image }}
+      - name: Vulnerability scan
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: ${{ steps.tag.outputs.image }}
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          exit-code: "1"
+      - name: SBOM
+        uses: anchore/sbom-action@v0
+        with:
+          image: ${{ steps.tag.outputs.image }}
+          format: spdx-json
+          output-file: sbom-${{ matrix.component }}.spdx.json
+      - name: Log in to GHCR
+        if: env.PUBLISH == 'true'
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Publish
+        if: env.PUBLISH == 'true'
+        id: push
+        uses: docker/build-push-action@v6
+        with:
+          context: images/${{ matrix.component }}
+          push: true
+          tags: ${{ steps.tag.outputs.image }}
+      - uses: sigstore/cosign-installer@v3
+        if: env.PUBLISH == 'true'
+      - name: Sign and attach SBOM
+        if: env.PUBLISH == 'true'
+        run: |
+          ref="$REGISTRY/${{ matrix.component }}@${{ steps.push.outputs.digest }}"
+          cosign sign --yes "$ref"
+          cosign attest --yes --type spdxjson --predicate "sbom-${{ matrix.component }}.spdx.json" "$ref"
