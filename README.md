@@ -29,8 +29,12 @@ Cada publicação passa por scan de vulnerabilidades (Trivy, falha em HIGH/CRITI
 | `keda`, `keda-metrics-apiserver`, `keda-admission-webhooks` | ghcr.io/kedacore |
 | `apisix` | docker.io/apache |
 | `prometheus` | docker.io/prom/prometheus |
+| `kafka` | docker.io/apache/kafka (exceção de CVE temporária) |
+| `openbao` | docker.io/openbao/openbao (exceção de CVE temporária) |
+| `strimzi-operator`, `strimzi-kafka` | quay.io/strimzi |
+| `argocd` | quay.io/argoproj/argocd |
 
-Pendentes (#142): Kafka 4.4.0 (jars lz4-java e snappy-java com CVE HIGH, sem versão upstream corrigida), OpenBao (2.7.3 tem uma CVE HIGH no go-jose dentro do binário, sem versão upstream corrigida),  Strimzi e Argo CD (publicados só em quay.io, fora da rede liberada), PostgreSQL do CloudNativePG (a imagem upstream tem 2 CVEs críticas; precisa de camada de correção com o usuário certo) e APISIX Dashboard (3.0.1 é de 2023, com CVEs sem correção no upstream).
+Pendentes (#142): PostgreSQL do CloudNativePG (a imagem upstream tem 2 CVEs críticas; precisa de camada de correção com o usuário certo) e APISIX Dashboard (3.0.1 é de 2023, com CVEs sem correção no upstream).
 
 ## Guarda de registry nos outros repositórios
 
@@ -57,3 +61,7 @@ Os repositórios de chart e gitops devem rodar o modo padrão no CI.
 ## Correções de SO nas imagens
 
 O scan do CI falha em CVEs HIGH/CRITICAL que já têm correção. Quando a imagem upstream está atrás dos pacotes do SO, o Dockerfile roda `apt-get upgrade` ou `apk upgrade` e volta ao usuário original da imagem.
+
+## Exceções temporárias de CVE
+
+Ficam em `images/<componente>/.trivyignore`, uma linha por CVE no formato `CVE-XXXX-YYYY exp:AAAA-MM-DD`. A exceção vence sozinha na data e o build volta a falhar. Hoje: Kafka e OpenBao, aceitas por Renan em 2026-12-13 até 2027-01-12, à espera de versão upstream corrigida.
