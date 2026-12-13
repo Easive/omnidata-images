@@ -31,9 +31,12 @@ Cada publicação passa por scan de vulnerabilidades (Trivy, falha em HIGH/CRITI
 | `prometheus` | docker.io/prom/prometheus |
 | `kafka` | docker.io/apache/kafka (exceção de CVE temporária) |
 | `openbao` | docker.io/openbao/openbao (exceção de CVE temporária) |
-| `strimzi-operator` | quay.io/strimzi |
+| `argocd` (exceção de CVE temporária) | quay.io/argoproj/argocd |
+| `strimzi-operator` | quay.io/strimzi/operator |
+| `strimzi-kafka` (exceção de CVE temporária) | quay.io/strimzi/kafka |
+| `postgresql` | ghcr.io/cloudnative-pg/postgresql |
 
-Pendentes (#142): Strimzi Kafka 1.3.1-kafka-4.3.2 (12 CVEs HIGH em jars como jackson e lz4-java, sem versão corrigida; aguarda decisão sobre exceção), Argo CD v3.6.6 (5 CVEs HIGH em módulos Go dentro do binário, sem versão upstream corrigida; aguarda decisão sobre exceção), PostgreSQL do CloudNativePG (a imagem upstream tem 2 CVEs críticas; precisa de camada de correção com o usuário certo) e APISIX Dashboard (3.0.1 é de 2023, com CVEs sem correção no upstream).
+Pendentes (#142): nenhum além do que o CI do PostgreSQL apontar. APISIX Dashboard fora do escopo (decisão de 2026-12-13: só a API do APISIX).
 
 ## Guarda de registry nos outros repositórios
 
@@ -63,4 +66,4 @@ O scan do CI falha em CVEs HIGH/CRITICAL que já têm correção. Quando a image
 
 ## Exceções temporárias de CVE
 
-Ficam em `images/<componente>/.trivyignore`, uma linha por CVE no formato `CVE-XXXX-YYYY exp:AAAA-MM-DD`. A exceção vence sozinha na data e o build volta a falhar. Hoje: Kafka e OpenBao, aceitas por Renan em 2026-12-13 até 2027-01-12, à espera de versão upstream corrigida.
+Ficam em `images/<componente>/.trivyignore`, uma linha por CVE no formato `CVE-XXXX-YYYY exp:AAAA-MM-DD`. A exceção vence sozinha na data e o build volta a falhar. Hoje: Kafka, OpenBao, Strimzi Kafka e Argo CD, aceitas por Renan em 2026-12-13 até 2027-01-12, à espera de versão upstream corrigida.

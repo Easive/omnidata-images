@@ -1,0 +1,11 @@
+# Temporary exceptions accepted by Renan on 2026-12-13: Argo CD v3.6.6, vulnerable Go modules inside the binary.
+# No fixed upstream release yet. Review when a new release is out; each entry expires on its own
+# and the build fails again after the date.
+CVE-2026-111943 exp:2027-01-12
+CVE-2026-116591 exp:2027-01-12
+CVE-2026-56851 exp:2027-01-12
+CVE-2026-56854 exp:2027-01-12
+CVE-2026-78661 exp:2027-01-12
+CVE-2026-78667 exp:2027-01-12
+CVE-2026-78669 exp:2027-01-12
+CVE-2026-97031 exp:2027-01-12
