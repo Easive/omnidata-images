@@ -23,9 +23,14 @@ Cada publicação passa por scan de vulnerabilidades (Trivy, falha em HIGH/CRITI
 
 | Componente | Origem oficial |
 |---|---|
-| `otel-collector` | `ghcr.io/open-telemetry/opentelemetry-collector-releases/opentelemetry-collector-contrib` |
+| `otel-collector` | ghcr.io/open-telemetry/opentelemetry-collector-releases/opentelemetry-collector-contrib |
+| `valkey` | docker.io/valkey/valkey |
+| `cloudnative-pg` | ghcr.io/cloudnative-pg |
+| `keda`, `keda-metrics-apiserver`, `keda-admission-webhooks` | ghcr.io/kedacore |
+| `apisix` | docker.io/apache |
+| `prometheus` | docker.io/prom/prometheus |
 
-Faltam (issue #142): Kafka, Strimzi, Valkey, PostgreSQL, CloudNativePG, APISIX e dashboard, KEDA, Argo CD, OpenBao e Prometheus.
+Pendentes (#142): Kafka 4.4.0 (jars lz4-java e snappy-java com CVE HIGH, sem versão upstream corrigida), OpenBao (2.7.3 tem uma CVE HIGH no go-jose dentro do binário, sem versão upstream corrigida),  Strimzi e Argo CD (publicados só em quay.io, fora da rede liberada), PostgreSQL do CloudNativePG (a imagem upstream tem 2 CVEs críticas; precisa de camada de correção com o usuário certo) e APISIX Dashboard (3.0.1 é de 2023, com CVEs sem correção no upstream).
 
 ## Guarda de registry nos outros repositórios
 
@@ -48,3 +53,7 @@ Os repositórios de chart e gitops devem rodar o modo padrão no CI.
 2. Se há versão upstream corrigida, atualize tag, digest e `VERSION` (PR `fix(<componente>): bump to <versão>`), e promova develop → release → main.
 3. Sem correção upstream, avalie a exploração no nosso uso; só então registre uma exceção (arquivo `.trivyignore` do componente, com CVE, justificativa e prazo de revisão).
 4. Depois da publicação, atualize a tag nos charts e no gitops.
+
+## Correções de SO nas imagens
+
+O scan do CI falha em CVEs HIGH/CRITICAL que já têm correção. Quando a imagem upstream está atrás dos pacotes do SO, o Dockerfile roda `apt-get upgrade` ou `apk upgrade` e volta ao usuário original da imagem.
