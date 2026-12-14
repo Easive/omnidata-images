@@ -58,10 +58,12 @@ jobs:
         id: tag
         run: |
           version=$(cat "images/${{ matrix.component }}/VERSION")
+          extra=""
           case "${GITHUB_REF_NAME}" in
             main) tag="$version" ;;
             release) tag="$version-rc" ;;
-            *) tag="dev-${GITHUB_SHA::7}" ;;
+            # Mutable <version>-dev tag for local clusters; never used outside development.
+            *) tag="dev-${GITHUB_SHA::7}"; extra="$REGISTRY/${{ matrix.component }}:$version-dev" ;;
           esac
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
           ignore=""
@@ -70,6 +72,7 @@ jobs:
           done
           echo "ignore=$ignore" >> "$GITHUB_OUTPUT"
           echo "image=$REGISTRY/${{ matrix.component }}:$tag" >> "$GITHUB_OUTPUT"
+          { echo "tags<<EOF"; echo "$REGISTRY/${{ matrix.component }}:$tag"; [ -n "$extra" ] && echo "$extra"; echo "EOF"; } >> "$GITHUB_OUTPUT"
       - name: Build
         uses: docker/build-push-action@v6
         with:
@@ -104,7 +107,7 @@ jobs:
         with:
           context: images/${{ matrix.component }}
           push: true
-          tags: ${{ steps.tag.outputs.image }}
+          tags: ${{ steps.tag.outputs.tags }}
       - uses: sigstore/cosign-installer@v3
         if: env.PUBLISH == 'true'
       - name: Sign and attach SBOM
