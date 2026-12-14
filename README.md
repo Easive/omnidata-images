@@ -13,7 +13,7 @@ tests/                           # testes do guarda
 
 | Branch | Tag publicada |
 |---|---|
-| `develop` | `ghcr.io/easive/<componente>:dev-<commit>` |
+| `develop` | `ghcr.io/easive/<componente>:dev-<commit>` e a tag móvel `<versão>-dev` (só para o cluster local; nunca use fora de desenvolvimento) |
 | `release` | `ghcr.io/easive/<componente>:<versão>-rc` |
 | `main` | `ghcr.io/easive/<componente>:<versão>` |
 
