@@ -9,3 +9,12 @@ CVE-2026-78661 exp:2027-01-12
 CVE-2026-78667 exp:2027-01-12
 CVE-2026-78669 exp:2027-01-12
 CVE-2026-97031 exp:2027-01-12
+
+# Temporary exception accepted by Renan on 2026-12-17: Go stdlib / golang.org/x/net in the upstream
+# binaries, no fixed upstream release yet. Review when a new release is out; it expires on its own.
+CVE-2026-97044 exp:2027-01-12
+CVE-2026-97047 exp:2027-01-12
+CVE-2026-97048 exp:2027-01-12
+CVE-2026-97049 exp:2027-01-12
+CVE-2026-97050 exp:2027-01-12
+CVE-2026-97053 exp:2027-01-12

@@ -27,7 +27,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Registry guard tests
-        run: tests/check_registry_test.sh
+        run: |
+          tests/check_registry_test.sh
+          tests/trivyignore_test.sh
       - name: Base images pinned by digest from official sources
         run: scripts/check-registry.sh --builder images
       - uses: hadolint/hadolint-action@v3.1.0
