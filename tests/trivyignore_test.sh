@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Every CVE exception must expire and carry the known CVE-2026-97044 entry where needed.
+# Every CVE exception must expire and carry the Go 1.27.5 security-release CVEs where needed.
 # Run: tests/trivyignore_test.sh
 set -u
 root=$(cd "$(dirname "$0")/.." && pwd)
@@ -14,7 +14,9 @@ done < <(find "$root/images" -name .trivyignore)
 
 # Go-based upstream binaries built with Go 1.27.4 or older, no fixed release yet.
 for comp in argocd cloudnative-pg keda keda-admission-webhooks keda-metrics-apiserver openbao prometheus strimzi-kafka; do
-  grep -q '^CVE-2026-97044 exp:2027-01-12$' "$root/images/$comp/.trivyignore" 2>/dev/null || fail "$comp: missing CVE-2026-97044 exception"
+  for cve in 97044 97047 97048 97049 97050 97053; do
+    grep -q "^CVE-2026-$cve exp:2027-01-12\$" "$root/images/$comp/.trivyignore" 2>/dev/null || fail "$comp: missing CVE-2026-$cve exception"
+  done
 done
 
 [ "$failures" -eq 0 ] && echo "all tests passed"
