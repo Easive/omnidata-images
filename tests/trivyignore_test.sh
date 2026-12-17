@@ -19,5 +19,9 @@ for comp in argocd cloudnative-pg keda keda-admission-webhooks keda-metrics-apis
   done
 done
 
+# OS-based images must pick up OS fixes and drop back to the unprivileged user.
+grep -q 'apt-get upgrade' "$root/images/argocd/Dockerfile" || fail "argocd: missing OS upgrade layer"
+[ "$(grep -E '^USER ' "$root/images/argocd/Dockerfile" | tail -1)" = "USER 999" ] || fail "argocd: must end as USER 999"
+
 [ "$failures" -eq 0 ] && echo "all tests passed"
 exit "$failures"
