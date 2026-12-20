@@ -13,10 +13,14 @@ while IFS= read -r file; do
 done < <(find "$root/images" -name .trivyignore)
 
 # Go-based upstream binaries built with Go 1.27.4 or older, no fixed release yet.
-for comp in argocd cloudnative-pg keda keda-admission-webhooks keda-metrics-apiserver openbao prometheus strimzi-kafka; do
+for comp in grafana argocd cloudnative-pg keda keda-admission-webhooks keda-metrics-apiserver openbao prometheus strimzi-kafka; do
   for cve in 97044 97047 97048 97049 97050 97053; do
     grep -q "^CVE-2026-$cve exp:2027-01-12\$" "$root/images/$comp/.trivyignore" 2>/dev/null || fail "$comp: missing CVE-2026-$cve exception"
   done
+done
+
+for cve in 21728 28377; do
+  grep -q "^CVE-2026-$cve exp:2027-01-12\$" "$root/images/grafana/.trivyignore" || fail "grafana: missing CVE-2026-$cve exception"
 done
 
 # OS-based images must pick up OS fixes and drop back to the unprivileged user.
