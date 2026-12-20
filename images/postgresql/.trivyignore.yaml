@@ -1,0 +1,7 @@
+# Debian's ssl-cert package ships a public, self-signed "snakeoil" key; the upstream layer keeps it
+# even though our layer deletes it. CloudNativePG provisions its own TLS certificates.
+secrets:
+  - id: private-key
+    paths:
+      - "**/ssl-cert-snakeoil.key"
+    statement: Debian snakeoil placeholder key, not a secret.

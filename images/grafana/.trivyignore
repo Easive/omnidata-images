@@ -1,0 +1,11 @@
+# Temporary exception accepted by Renan on 2026-12-20: Go 1.27.5 security-release CVEs and the
+# embedded Grafana Tempo library, no fixed upstream release yet. Review when a new Grafana
+# release is out; it expires on its own.
+CVE-2026-97044 exp:2027-01-12
+CVE-2026-97047 exp:2027-01-12
+CVE-2026-97048 exp:2027-01-12
+CVE-2026-97049 exp:2027-01-12
+CVE-2026-97050 exp:2027-01-12
+CVE-2026-97053 exp:2027-01-12
+CVE-2026-21728 exp:2027-01-12
+CVE-2026-28377 exp:2027-01-12
