@@ -1,6 +1,6 @@
-# Official Grafana OSS (AGPLv3, used unmodified as an internal tool) image, pinned by digest
+# Official Grafana (AGPLv3, used unmodified as an internal tool) image, pinned by digest
 # and republished as ghcr.io/easive/grafana. Bump tag and digest together.
-FROM docker.io/grafana/grafana-oss:13.0.2@sha256:5dad0df181cb644a14e13617b913b261a54f7d4fd4510721dba420929f35bea2
+FROM docker.io/grafana/grafana:13.4.0@sha256:0dcf4655bb133fe9f477dadc16c89b28d3da234b4598221ea693c391ac0d68b2
 
 # Pick up security fixes published after the upstream image was built (the official image
 # runs as UID 472, restored below).

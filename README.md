@@ -29,7 +29,7 @@ Cada publicação passa por scan de vulnerabilidades (Trivy, falha em HIGH/CRITI
 | `keda`, `keda-metrics-apiserver`, `keda-admission-webhooks` | ghcr.io/kedacore |
 | `apisix` | docker.io/apache |
 | `prometheus` | docker.io/prom/prometheus |
-| `grafana` | docker.io/grafana/grafana-oss (AGPLv3, uso interno sem modificar) |
+| `grafana` | docker.io/grafana/grafana (AGPLv3, uso interno sem modificar) |
 | `kafka` | docker.io/apache/kafka (exceção de CVE temporária) |
 | `openbao` | docker.io/openbao/openbao (exceção de CVE temporária) |
 | `argocd` (exceção de CVE temporária) | quay.io/argoproj/argocd |
