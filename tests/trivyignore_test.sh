@@ -23,5 +23,8 @@ done
 grep -q 'apt-get upgrade' "$root/images/argocd/Dockerfile" || fail "argocd: missing OS upgrade layer"
 [ "$(grep -E '^USER ' "$root/images/argocd/Dockerfile" | tail -1)" = "USER 999" ] || fail "argocd: must end as USER 999"
 
+grep -q 'apk upgrade' "$root/images/grafana/Dockerfile" || fail "grafana: missing OS upgrade layer"
+[ "$(grep -E '^USER ' "$root/images/grafana/Dockerfile" | tail -1)" = "USER 472" ] || fail "grafana: must end as USER 472"
+
 [ "$failures" -eq 0 ] && echo "all tests passed"
 exit "$failures"
